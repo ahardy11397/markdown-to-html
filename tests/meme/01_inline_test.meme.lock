@@ -2,14 +2,14 @@
   "lockfile_version": 1,
   "entries": {
     "tests/meme/01_inline_test.meme": {
-      "source_sha256": "26d1eabc7c3ee4885f2cc7a8d4fe1eb030a07a79613d82ff86d1d25d425f7ad8",
+      "source_sha256": "81e33b653784369af147e2edb24479ff70d28ca61d53dc193c5e3d4199c7f004",
       "provider": "heuristic",
       "resolutions": {},
       "pending_ambiguities": [],
       "draft_items": [
         {
           "op": "import_stmt",
-          "module": "md_inline",
+          "module": "../../md_inline",
           "source_line": 1
         },
         {
@@ -50,6 +50,31 @@
               },
               "source_line": 5,
               "source_text": "res == \"Tom &amp; Jerry &lt;friends&gt; &gt; enemies\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "escape_html",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "\"quoted\" and 'single'",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "&quot;quoted&quot; and &#39;single&#39;",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 6,
+              "source_text": "escape_html(\"\\\"quoted\\\" and 'single'\") == \"&quot;quoted&quot; and &#39;single&#39;\""
             }
           ],
           "source_line": 3
@@ -73,7 +98,7 @@
                   }
                 ]
               },
-              "source_line": 8
+              "source_line": 9
             },
             {
               "op": "assert_stmt",
@@ -90,11 +115,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 9,
+              "source_line": 10,
               "source_text": "res == \"<code>code &lt; &gt; &amp;</code>\""
             }
           ],
-          "source_line": 7
+          "source_line": 8
         },
         {
           "op": "test_block_stmt",
@@ -115,7 +140,7 @@
                   }
                 ]
               },
-              "source_line": 12
+              "source_line": 13
             },
             {
               "op": "assert_stmt",
@@ -132,11 +157,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 13,
+              "source_line": 14,
               "source_text": "res == \"<strong>bold text</strong>\""
             }
           ],
-          "source_line": 11
+          "source_line": 12
         },
         {
           "op": "test_block_stmt",
@@ -157,7 +182,7 @@
                   }
                 ]
               },
-              "source_line": 16
+              "source_line": 17
             },
             {
               "op": "assert_stmt",
@@ -174,11 +199,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 17,
+              "source_line": 18,
               "source_text": "res == \"<em>italic text</em>\""
             }
           ],
-          "source_line": 15
+          "source_line": 16
         },
         {
           "op": "test_block_stmt",
@@ -199,7 +224,7 @@
                   }
                 ]
               },
-              "source_line": 20
+              "source_line": 21
             },
             {
               "op": "assert_stmt",
@@ -216,11 +241,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 21,
+              "source_line": 22,
               "source_text": "res == \"<a href=\\\"https://google.com\\\">Google</a>\""
             }
           ],
-          "source_line": 19
+          "source_line": 20
         },
         {
           "op": "test_block_stmt",
@@ -241,7 +266,7 @@
                   }
                 ]
               },
-              "source_line": 24
+              "source_line": 25
             },
             {
               "op": "assert_stmt",
@@ -258,11 +283,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 25,
+              "source_line": 26,
               "source_text": "res == \"<strong>bold and <em>italic</em> and <code>code</code></strong>\""
             }
           ],
-          "source_line": 23
+          "source_line": 24
         },
         {
           "op": "test_block_stmt",
@@ -283,7 +308,7 @@
                   }
                 ]
               },
-              "source_line": 28
+              "source_line": 29
             },
             {
               "op": "assert_stmt",
@@ -296,15 +321,401 @@
                 },
                 "right": {
                   "expr_type": "literal",
-                  "value": "&lt;script&gt;alert('xss')&lt;/script&gt;",
+                  "value": "&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;",
                   "data_type": "String"
                 }
               },
-              "source_line": 29,
-              "source_text": "res == \"&lt;script&gt;alert('xss')&lt;/script&gt;\""
+              "source_line": 30,
+              "source_text": "res == \"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\""
             }
           ],
-          "source_line": 27
+          "source_line": 28
+        },
+        {
+          "op": "test_block_stmt",
+          "name": "security_link_attr_breakout_and_scheme_xss_test",
+          "body": [
+            {
+              "op": "var_decl",
+              "name": "r_quote",
+              "var_type": "String",
+              "value": {
+                "expr_type": "call",
+                "func_name": "render_inline",
+                "args": [
+                  {
+                    "expr_type": "literal",
+                    "value": "[x](http://example.com\" onclick=\"alert(1))",
+                    "data_type": "String"
+                  }
+                ]
+              },
+              "source_line": 33
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "unary_op",
+                "op": "not",
+                "operand": {
+                  "expr_type": "str_contains",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "r_quote"
+                  },
+                  "substring": {
+                    "expr_type": "literal",
+                    "value": "\" onclick=\"",
+                    "data_type": "String"
+                  }
+                }
+              },
+              "source_line": 34,
+              "source_text": "not (r_quote contains \"\\\" onclick=\\\"\")"
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "str_contains",
+                "target": {
+                  "expr_type": "var_ref",
+                  "name": "r_quote"
+                },
+                "substring": {
+                  "expr_type": "literal",
+                  "value": "&quot;",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 35,
+              "source_text": "r_quote contains \"&quot;\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](javascript:alert)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 37,
+              "source_text": "render_inline(\"[x](javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](JaVaScRiPt:alert)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 38,
+              "source_text": "render_inline(\"[x](JaVaScRiPt:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](\t javascript:alert)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 39,
+              "source_text": "render_inline(\"[x](\\t javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "unary_op",
+                "op": "not",
+                "operand": {
+                  "expr_type": "str_contains",
+                  "target": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](javascript:alert(1))",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "substring": {
+                    "expr_type": "literal",
+                    "value": "javascript:",
+                    "data_type": "String"
+                  }
+                }
+              },
+              "source_line": 40,
+              "source_text": "not (render_inline(\"[x](javascript:alert(1))\") contains \"javascript:\")"
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](data:text/html,<script>alert</script>)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 41,
+              "source_text": "render_inline(\"[x](data:text/html,<script>alert</script>)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](//evil.example/x)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 42,
+              "source_text": "render_inline(\"[x](//evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](/\\evil.example/x)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 43,
+              "source_text": "render_inline(\"[x](/\\\\evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](h t t p://evil.example/x)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 44,
+              "source_text": "render_inline(\"[x](h t t p://evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "binary_op",
+                      "op": "+",
+                      "left": {
+                        "expr_type": "binary_op",
+                        "op": "+",
+                        "left": {
+                          "expr_type": "literal",
+                          "value": "[x](",
+                          "data_type": "String"
+                        },
+                        "right": {
+                          "expr_type": "character_of",
+                          "target": {
+                            "expr_type": "literal",
+                            "value": 1,
+                            "data_type": "Int"
+                          }
+                        }
+                      },
+                      "right": {
+                        "expr_type": "literal",
+                        "value": "http://example.com)",
+                        "data_type": "String"
+                      }
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 45,
+              "source_text": "render_inline((\"[x](\" + (character of 1) + \"http://example.com)\")) == \"<a href=\\\"#\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](/docs/guide)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"/docs/guide\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 46,
+              "source_text": "render_inline(\"[x](/docs/guide)\") == \"<a href=\\\"/docs/guide\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](#section)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"#section\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 47,
+              "source_text": "render_inline(\"[x](#section)\") == \"<a href=\\\"#section\\\">x</a>\""
+            },
+            {
+              "op": "assert_stmt",
+              "condition": {
+                "expr_type": "binary_op",
+                "op": "==",
+                "left": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](mailto:a@b.com)",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "right": {
+                  "expr_type": "literal",
+                  "value": "<a href=\"mailto:a@b.com\">x</a>",
+                  "data_type": "String"
+                }
+              },
+              "source_line": 48,
+              "source_text": "render_inline(\"[x](mailto:a@b.com)\") == \"<a href=\\\"mailto:a@b.com\\\">x</a>\""
+            }
+          ],
+          "source_line": 32
         },
         {
           "op": "test_block_stmt",
@@ -325,7 +736,7 @@
                   }
                 ]
               },
-              "source_line": 32
+              "source_line": 51
             },
             {
               "op": "assert_stmt",
@@ -342,11 +753,11 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 33,
+              "source_line": 52,
               "source_text": "res == \"Just * one star and ** two stars and ` one backtick and [one bracket\""
             }
           ],
-          "source_line": 31
+          "source_line": 50
         },
         {
           "op": "test_block_stmt",
@@ -367,7 +778,7 @@
                   }
                 ]
               },
-              "source_line": 36
+              "source_line": 55
             },
             {
               "op": "assert_stmt",
@@ -384,19 +795,19 @@
                   "data_type": "String"
                 }
               },
-              "source_line": 37,
+              "source_line": 56,
               "source_text": "res == \"<a href=\\\"https://example.com\\\"><strong>Bold link</strong></a>\""
             }
           ],
-          "source_line": 35
+          "source_line": 54
         }
       ],
-      "canonical_meme": "use md_inline\ntest escape_html_test:\n    define res: String as escape_html(\"Tom & Jerry <friends> > enemies\")\n    assert res == \"Tom &amp; Jerry &lt;friends&gt; &gt; enemies\"\ntest code_span_test:\n    define res: String as render_inline(\"`code < > &`\")\n    assert res == \"<code>code &lt; &gt; &amp;</code>\"\ntest bold_test:\n    define res: String as render_inline(\"**bold text**\")\n    assert res == \"<strong>bold text</strong>\"\ntest italic_test:\n    define res: String as render_inline(\"*italic text*\")\n    assert res == \"<em>italic text</em>\"\ntest link_test:\n    define res: String as render_inline(\"[Google](https://google.com)\")\n    assert res == \"<a href=\\\"https://google.com\\\">Google</a>\"\ntest combos_test:\n    define res: String as render_inline(\"**bold and *italic* and `code`**\")\n    assert res == \"<strong>bold and <em>italic</em> and <code>code</code></strong>\"\ntest html_injection_test:\n    define res: String as render_inline(\"<script>alert('xss')</script>\")\n    assert res == \"&lt;script&gt;alert('xss')&lt;/script&gt;\"\ntest unclosed_markup_test:\n    define res: String as render_inline(\"Just * one star and ** two stars and ` one backtick and [one bracket\")\n    assert res == \"Just * one star and ** two stars and ` one backtick and [one bracket\"\ntest link_with_markup_test:\n    define res: String as render_inline(\"[**Bold link**](https://example.com)\")\n    assert res == \"<a href=\\\"https://example.com\\\"><strong>Bold link</strong></a>\"",
+      "canonical_meme": "use ../../md_inline\ntest escape_html_test:\n    define res: String as escape_html(\"Tom & Jerry <friends> > enemies\")\n    assert res == \"Tom &amp; Jerry &lt;friends&gt; &gt; enemies\"\n    assert escape_html(\"\\\"quoted\\\" and 'single'\") == \"&quot;quoted&quot; and &#39;single&#39;\"\ntest code_span_test:\n    define res: String as render_inline(\"`code < > &`\")\n    assert res == \"<code>code &lt; &gt; &amp;</code>\"\ntest bold_test:\n    define res: String as render_inline(\"**bold text**\")\n    assert res == \"<strong>bold text</strong>\"\ntest italic_test:\n    define res: String as render_inline(\"*italic text*\")\n    assert res == \"<em>italic text</em>\"\ntest link_test:\n    define res: String as render_inline(\"[Google](https://google.com)\")\n    assert res == \"<a href=\\\"https://google.com\\\">Google</a>\"\ntest combos_test:\n    define res: String as render_inline(\"**bold and *italic* and `code`**\")\n    assert res == \"<strong>bold and <em>italic</em> and <code>code</code></strong>\"\ntest html_injection_test:\n    define res: String as render_inline(\"<script>alert('xss')</script>\")\n    assert res == \"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\"\ntest security_link_attr_breakout_and_scheme_xss_test:\n    define r_quote: String as render_inline(\"[x](http://example.com\\\" onclick=\\\"alert(1))\")\n    assert not (r_quote contains \"\\\" onclick=\\\"\")\n    assert r_quote contains \"&quot;\"\n    assert render_inline(\"[x](javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](JaVaScRiPt:alert)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](\\t javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert not (render_inline(\"[x](javascript:alert(1))\") contains \"javascript:\")\n    assert render_inline(\"[x](data:text/html,<script>alert</script>)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](//evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](/\\\\evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](h t t p://evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](\" + character of 1 + \"http://example.com)\") == \"<a href=\\\"#\\\">x</a>\"\n    assert render_inline(\"[x](/docs/guide)\") == \"<a href=\\\"/docs/guide\\\">x</a>\"\n    assert render_inline(\"[x](#section)\") == \"<a href=\\\"#section\\\">x</a>\"\n    assert render_inline(\"[x](mailto:a@b.com)\") == \"<a href=\\\"mailto:a@b.com\\\">x</a>\"\ntest unclosed_markup_test:\n    define res: String as render_inline(\"Just * one star and ** two stars and ` one backtick and [one bracket\")\n    assert res == \"Just * one star and ** two stars and ` one backtick and [one bracket\"\ntest link_with_markup_test:\n    define res: String as render_inline(\"[**Bold link**](https://example.com)\")\n    assert res == \"<a href=\\\"https://example.com\\\"><strong>Bold link</strong></a>\"",
       "ir": {
         "statements": [
           {
             "op": "import_stmt",
-            "module": "md_inline",
+            "module": "../../md_inline",
             "source_line": 1
           },
           {
@@ -437,6 +848,31 @@
                 },
                 "source_line": 5,
                 "source_text": "res == \"Tom &amp; Jerry &lt;friends&gt; &gt; enemies\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "escape_html",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "\"quoted\" and 'single'",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "&quot;quoted&quot; and &#39;single&#39;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 6,
+                "source_text": "escape_html(\"\\\"quoted\\\" and 'single'\") == \"&quot;quoted&quot; and &#39;single&#39;\""
               }
             ],
             "source_line": 3
@@ -460,7 +896,7 @@
                     }
                   ]
                 },
-                "source_line": 8
+                "source_line": 9
               },
               {
                 "op": "assert_stmt",
@@ -477,11 +913,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 9,
+                "source_line": 10,
                 "source_text": "res == \"<code>code &lt; &gt; &amp;</code>\""
               }
             ],
-            "source_line": 7
+            "source_line": 8
           },
           {
             "op": "test_block_stmt",
@@ -502,7 +938,7 @@
                     }
                   ]
                 },
-                "source_line": 12
+                "source_line": 13
               },
               {
                 "op": "assert_stmt",
@@ -519,11 +955,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 13,
+                "source_line": 14,
                 "source_text": "res == \"<strong>bold text</strong>\""
               }
             ],
-            "source_line": 11
+            "source_line": 12
           },
           {
             "op": "test_block_stmt",
@@ -544,7 +980,7 @@
                     }
                   ]
                 },
-                "source_line": 16
+                "source_line": 17
               },
               {
                 "op": "assert_stmt",
@@ -561,11 +997,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 17,
+                "source_line": 18,
                 "source_text": "res == \"<em>italic text</em>\""
               }
             ],
-            "source_line": 15
+            "source_line": 16
           },
           {
             "op": "test_block_stmt",
@@ -586,7 +1022,7 @@
                     }
                   ]
                 },
-                "source_line": 20
+                "source_line": 21
               },
               {
                 "op": "assert_stmt",
@@ -603,11 +1039,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 21,
+                "source_line": 22,
                 "source_text": "res == \"<a href=\\\"https://google.com\\\">Google</a>\""
               }
             ],
-            "source_line": 19
+            "source_line": 20
           },
           {
             "op": "test_block_stmt",
@@ -628,7 +1064,7 @@
                     }
                   ]
                 },
-                "source_line": 24
+                "source_line": 25
               },
               {
                 "op": "assert_stmt",
@@ -645,11 +1081,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 25,
+                "source_line": 26,
                 "source_text": "res == \"<strong>bold and <em>italic</em> and <code>code</code></strong>\""
               }
             ],
-            "source_line": 23
+            "source_line": 24
           },
           {
             "op": "test_block_stmt",
@@ -670,7 +1106,7 @@
                     }
                   ]
                 },
-                "source_line": 28
+                "source_line": 29
               },
               {
                 "op": "assert_stmt",
@@ -683,15 +1119,401 @@
                   },
                   "right": {
                     "expr_type": "literal",
-                    "value": "&lt;script&gt;alert('xss')&lt;/script&gt;",
+                    "value": "&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;",
                     "data_type": "String"
                   }
                 },
-                "source_line": 29,
-                "source_text": "res == \"&lt;script&gt;alert('xss')&lt;/script&gt;\""
+                "source_line": 30,
+                "source_text": "res == \"&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;\""
               }
             ],
-            "source_line": 27
+            "source_line": 28
+          },
+          {
+            "op": "test_block_stmt",
+            "name": "security_link_attr_breakout_and_scheme_xss_test",
+            "body": [
+              {
+                "op": "var_decl",
+                "name": "r_quote",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "call",
+                  "func_name": "render_inline",
+                  "args": [
+                    {
+                      "expr_type": "literal",
+                      "value": "[x](http://example.com\" onclick=\"alert(1))",
+                      "data_type": "String"
+                    }
+                  ]
+                },
+                "source_line": 33
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "unary_op",
+                  "op": "not",
+                  "operand": {
+                    "expr_type": "str_contains",
+                    "target": {
+                      "expr_type": "var_ref",
+                      "name": "r_quote"
+                    },
+                    "substring": {
+                      "expr_type": "literal",
+                      "value": "\" onclick=\"",
+                      "data_type": "String"
+                    }
+                  }
+                },
+                "source_line": 34,
+                "source_text": "not (r_quote contains \"\\\" onclick=\\\"\")"
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "str_contains",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "r_quote"
+                  },
+                  "substring": {
+                    "expr_type": "literal",
+                    "value": "&quot;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 35,
+                "source_text": "r_quote contains \"&quot;\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](javascript:alert)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 37,
+                "source_text": "render_inline(\"[x](javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](JaVaScRiPt:alert)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 38,
+                "source_text": "render_inline(\"[x](JaVaScRiPt:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](\t javascript:alert)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 39,
+                "source_text": "render_inline(\"[x](\\t javascript:alert)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "unary_op",
+                  "op": "not",
+                  "operand": {
+                    "expr_type": "str_contains",
+                    "target": {
+                      "expr_type": "call",
+                      "func_name": "render_inline",
+                      "args": [
+                        {
+                          "expr_type": "literal",
+                          "value": "[x](javascript:alert(1))",
+                          "data_type": "String"
+                        }
+                      ]
+                    },
+                    "substring": {
+                      "expr_type": "literal",
+                      "value": "javascript:",
+                      "data_type": "String"
+                    }
+                  }
+                },
+                "source_line": 40,
+                "source_text": "not (render_inline(\"[x](javascript:alert(1))\") contains \"javascript:\")"
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](data:text/html,<script>alert</script>)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 41,
+                "source_text": "render_inline(\"[x](data:text/html,<script>alert</script>)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](//evil.example/x)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 42,
+                "source_text": "render_inline(\"[x](//evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](/\\evil.example/x)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 43,
+                "source_text": "render_inline(\"[x](/\\\\evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](h t t p://evil.example/x)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 44,
+                "source_text": "render_inline(\"[x](h t t p://evil.example/x)\") == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "binary_op",
+                        "op": "+",
+                        "left": {
+                          "expr_type": "binary_op",
+                          "op": "+",
+                          "left": {
+                            "expr_type": "literal",
+                            "value": "[x](",
+                            "data_type": "String"
+                          },
+                          "right": {
+                            "expr_type": "character_of",
+                            "target": {
+                              "expr_type": "literal",
+                              "value": 1,
+                              "data_type": "Int"
+                            }
+                          }
+                        },
+                        "right": {
+                          "expr_type": "literal",
+                          "value": "http://example.com)",
+                          "data_type": "String"
+                        }
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 45,
+                "source_text": "render_inline((\"[x](\" + (character of 1) + \"http://example.com)\")) == \"<a href=\\\"#\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](/docs/guide)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"/docs/guide\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 46,
+                "source_text": "render_inline(\"[x](/docs/guide)\") == \"<a href=\\\"/docs/guide\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](#section)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"#section\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 47,
+                "source_text": "render_inline(\"[x](#section)\") == \"<a href=\\\"#section\\\">x</a>\""
+              },
+              {
+                "op": "assert_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "==",
+                  "left": {
+                    "expr_type": "call",
+                    "func_name": "render_inline",
+                    "args": [
+                      {
+                        "expr_type": "literal",
+                        "value": "[x](mailto:a@b.com)",
+                        "data_type": "String"
+                      }
+                    ]
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": "<a href=\"mailto:a@b.com\">x</a>",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 48,
+                "source_text": "render_inline(\"[x](mailto:a@b.com)\") == \"<a href=\\\"mailto:a@b.com\\\">x</a>\""
+              }
+            ],
+            "source_line": 32
           },
           {
             "op": "test_block_stmt",
@@ -712,7 +1534,7 @@
                     }
                   ]
                 },
-                "source_line": 32
+                "source_line": 51
               },
               {
                 "op": "assert_stmt",
@@ -729,11 +1551,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 33,
+                "source_line": 52,
                 "source_text": "res == \"Just * one star and ** two stars and ` one backtick and [one bracket\""
               }
             ],
-            "source_line": 31
+            "source_line": 50
           },
           {
             "op": "test_block_stmt",
@@ -754,7 +1576,7 @@
                     }
                   ]
                 },
-                "source_line": 36
+                "source_line": 55
               },
               {
                 "op": "assert_stmt",
@@ -771,11 +1593,11 @@
                     "data_type": "String"
                   }
                 },
-                "source_line": 37,
+                "source_line": 56,
                 "source_text": "res == \"<a href=\\\"https://example.com\\\"><strong>Bold link</strong></a>\""
               }
             ],
-            "source_line": 35
+            "source_line": 54
           }
         ],
         "imported_definitions": [
@@ -879,15 +1701,405 @@
                 "source_line": 11
               },
               {
+                "op": "var_decl",
+                "name": "s4",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_replace",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s3"
+                  },
+                  "old": {
+                    "expr_type": "literal",
+                    "value": "\"",
+                    "data_type": "String"
+                  },
+                  "new": {
+                    "expr_type": "literal",
+                    "value": "&quot;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 12
+              },
+              {
+                "op": "var_decl",
+                "name": "s5",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_replace",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s4"
+                  },
+                  "old": {
+                    "expr_type": "literal",
+                    "value": "'",
+                    "data_type": "String"
+                  },
+                  "new": {
+                    "expr_type": "literal",
+                    "value": "&#39;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 13
+              },
+              {
                 "op": "return_stmt",
                 "value": {
                   "expr_type": "var_ref",
-                  "name": "s3"
+                  "name": "s5"
                 },
-                "source_line": 12
+                "source_line": 14
               }
             ],
             "source_line": 8
+          },
+          {
+            "op": "func_def",
+            "name": "has_control_char",
+            "params": [
+              {
+                "name": "s",
+                "param_type": "String"
+              }
+            ],
+            "return_type": "Bool",
+            "body": [
+              {
+                "op": "var_decl",
+                "name": "n",
+                "var_type": "Int",
+                "value": {
+                  "expr_type": "string_length",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s"
+                  }
+                },
+                "source_line": 17
+              },
+              {
+                "op": "for_range",
+                "loop_var": "i",
+                "start": {
+                  "expr_type": "literal",
+                  "value": 0,
+                  "data_type": "Int"
+                },
+                "end": {
+                  "expr_type": "binary_op",
+                  "op": "-",
+                  "left": {
+                    "expr_type": "var_ref",
+                    "name": "n"
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": 1,
+                    "data_type": "Int"
+                  }
+                },
+                "body": [
+                  {
+                    "op": "var_decl",
+                    "name": "code",
+                    "var_type": "Int",
+                    "value": {
+                      "expr_type": "number_of",
+                      "target": {
+                        "expr_type": "string_char_at",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "s"
+                        },
+                        "index": {
+                          "expr_type": "var_ref",
+                          "name": "i"
+                        }
+                      }
+                    },
+                    "source_line": 19
+                  },
+                  {
+                    "op": "if_stmt",
+                    "condition": {
+                      "expr_type": "binary_op",
+                      "op": "or",
+                      "left": {
+                        "expr_type": "binary_op",
+                        "op": "<",
+                        "left": {
+                          "expr_type": "var_ref",
+                          "name": "code"
+                        },
+                        "right": {
+                          "expr_type": "literal",
+                          "value": 32,
+                          "data_type": "Int"
+                        }
+                      },
+                      "right": {
+                        "expr_type": "binary_op",
+                        "op": "==",
+                        "left": {
+                          "expr_type": "var_ref",
+                          "name": "code"
+                        },
+                        "right": {
+                          "expr_type": "literal",
+                          "value": 127,
+                          "data_type": "Int"
+                        }
+                      }
+                    },
+                    "then_body": [
+                      {
+                        "op": "return_stmt",
+                        "value": {
+                          "expr_type": "literal",
+                          "value": true,
+                          "data_type": "Bool"
+                        },
+                        "source_line": 21
+                      }
+                    ],
+                    "else_body": [],
+                    "source_line": 20
+                  }
+                ],
+                "source_line": 18
+              },
+              {
+                "op": "return_stmt",
+                "value": {
+                  "expr_type": "literal",
+                  "value": false,
+                  "data_type": "Bool"
+                },
+                "source_line": 22
+              }
+            ],
+            "source_line": 16
+          },
+          {
+            "op": "func_def",
+            "name": "sanitize_link_url",
+            "params": [
+              {
+                "name": "escaped_url",
+                "param_type": "String"
+              }
+            ],
+            "return_type": "String",
+            "body": [
+              {
+                "op": "var_decl",
+                "name": "trimmed",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_trim",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "escaped_url"
+                  }
+                },
+                "source_line": 25
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "call",
+                  "func_name": "has_control_char",
+                  "args": [
+                    {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    }
+                  ]
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "literal",
+                      "value": "#",
+                      "data_type": "String"
+                    },
+                    "source_line": 27
+                  }
+                ],
+                "else_body": [],
+                "source_line": 26
+              },
+              {
+                "op": "var_decl",
+                "name": "clean",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_lower",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "trimmed"
+                  }
+                },
+                "source_line": 28
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "or",
+                  "left": {
+                    "expr_type": "binary_op",
+                    "op": "or",
+                    "left": {
+                      "expr_type": "binary_op",
+                      "op": "or",
+                      "left": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "http://",
+                          "data_type": "String"
+                        }
+                      },
+                      "right": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "https://",
+                          "data_type": "String"
+                        }
+                      }
+                    },
+                    "right": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "mailto:",
+                        "data_type": "String"
+                      }
+                    }
+                  },
+                  "right": {
+                    "expr_type": "str_starts_with",
+                    "target": {
+                      "expr_type": "var_ref",
+                      "name": "clean"
+                    },
+                    "prefix": {
+                      "expr_type": "literal",
+                      "value": "#",
+                      "data_type": "String"
+                    }
+                  }
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    },
+                    "source_line": 30
+                  }
+                ],
+                "else_body": [],
+                "source_line": 29
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "and",
+                  "left": {
+                    "expr_type": "binary_op",
+                    "op": "and",
+                    "left": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "/",
+                        "data_type": "String"
+                      }
+                    },
+                    "right": {
+                      "expr_type": "unary_op",
+                      "op": "not",
+                      "operand": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "//",
+                          "data_type": "String"
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "expr_type": "unary_op",
+                    "op": "not",
+                    "operand": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "/\\",
+                        "data_type": "String"
+                      }
+                    }
+                  }
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    },
+                    "source_line": 32
+                  }
+                ],
+                "else_body": [],
+                "source_line": 31
+              },
+              {
+                "op": "return_stmt",
+                "value": {
+                  "expr_type": "literal",
+                  "value": "#",
+                  "data_type": "String"
+                },
+                "source_line": 33
+              }
+            ],
+            "source_line": 24
           },
           {
             "op": "func_def",
@@ -915,7 +2127,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 15
+                "source_line": 36
               },
               {
                 "op": "if_stmt",
@@ -939,11 +2151,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 17
+                    "source_line": 38
                   }
                 ],
                 "else_body": [],
-                "source_line": 16
+                "source_line": 37
               },
               {
                 "op": "for_range",
@@ -995,14 +2207,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 20
+                        "source_line": 41
                       }
                     ],
                     "else_body": [],
-                    "source_line": 19
+                    "source_line": 40
                   }
                 ],
-                "source_line": 18
+                "source_line": 39
               },
               {
                 "op": "return_stmt",
@@ -1011,10 +2223,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 21
+                "source_line": 42
               }
             ],
-            "source_line": 14
+            "source_line": 35
           },
           {
             "op": "func_def",
@@ -1042,7 +2254,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 24
+                "source_line": 45
               },
               {
                 "op": "if_stmt",
@@ -1075,11 +2287,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 26
+                    "source_line": 47
                   }
                 ],
                 "else_body": [],
-                "source_line": 25
+                "source_line": 46
               },
               {
                 "op": "for_range",
@@ -1144,14 +2356,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 29
+                        "source_line": 50
                       }
                     ],
                     "else_body": [],
-                    "source_line": 28
+                    "source_line": 49
                   }
                 ],
-                "source_line": 27
+                "source_line": 48
               },
               {
                 "op": "return_stmt",
@@ -1160,10 +2372,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 30
+                "source_line": 51
               }
             ],
-            "source_line": 23
+            "source_line": 44
           },
           {
             "op": "func_def",
@@ -1191,7 +2403,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 33
+                "source_line": 54
               },
               {
                 "op": "if_stmt",
@@ -1224,11 +2436,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 35
+                    "source_line": 56
                   }
                 ],
                 "else_body": [],
-                "source_line": 34
+                "source_line": 55
               },
               {
                 "op": "for_range",
@@ -1293,14 +2505,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 38
+                        "source_line": 59
                       }
                     ],
                     "else_body": [],
-                    "source_line": 37
+                    "source_line": 58
                   }
                 ],
-                "source_line": 36
+                "source_line": 57
               },
               {
                 "op": "return_stmt",
@@ -1309,10 +2521,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 39
+                "source_line": 60
               }
             ],
-            "source_line": 32
+            "source_line": 53
           },
           {
             "op": "func_def",
@@ -1340,7 +2552,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 42
+                "source_line": 63
               },
               {
                 "op": "if_stmt",
@@ -1364,11 +2576,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 44
+                    "source_line": 65
                   }
                 ],
                 "else_body": [],
-                "source_line": 43
+                "source_line": 64
               },
               {
                 "op": "for_range",
@@ -1423,7 +2635,7 @@
                           "value": false,
                           "data_type": "Bool"
                         },
-                        "source_line": 47
+                        "source_line": 68
                       },
                       {
                         "op": "if_stmt",
@@ -1481,15 +2693,15 @@
                                   "value": true,
                                   "data_type": "Bool"
                                 },
-                                "source_line": 50
+                                "source_line": 71
                               }
                             ],
                             "else_body": [],
-                            "source_line": 49
+                            "source_line": 70
                           }
                         ],
                         "else_body": [],
-                        "source_line": 48
+                        "source_line": 69
                       },
                       {
                         "op": "if_stmt",
@@ -1555,15 +2767,15 @@
                                   "value": true,
                                   "data_type": "Bool"
                                 },
-                                "source_line": 53
+                                "source_line": 74
                               }
                             ],
                             "else_body": [],
-                            "source_line": 52
+                            "source_line": 73
                           }
                         ],
                         "else_body": [],
-                        "source_line": 51
+                        "source_line": 72
                       },
                       {
                         "op": "if_stmt",
@@ -1582,18 +2794,18 @@
                               "expr_type": "var_ref",
                               "name": "k"
                             },
-                            "source_line": 55
+                            "source_line": 76
                           }
                         ],
                         "else_body": [],
-                        "source_line": 54
+                        "source_line": 75
                       }
                     ],
                     "else_body": [],
-                    "source_line": 46
+                    "source_line": 67
                   }
                 ],
-                "source_line": 45
+                "source_line": 66
               },
               {
                 "op": "return_stmt",
@@ -1602,10 +2814,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 56
+                "source_line": 77
               }
             ],
-            "source_line": 41
+            "source_line": 62
           },
           {
             "op": "func_def",
@@ -1633,7 +2845,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 59
+                "source_line": 80
               },
               {
                 "op": "if_stmt",
@@ -1691,11 +2903,11 @@
                         }
                       ]
                     },
-                    "source_line": 61
+                    "source_line": 82
                   }
                 ],
                 "else_body": [],
-                "source_line": 60
+                "source_line": 81
               },
               {
                 "op": "for_range",
@@ -1846,21 +3058,21 @@
                                     }
                                   ]
                                 },
-                                "source_line": 66
+                                "source_line": 87
                               }
                             ],
                             "else_body": [],
-                            "source_line": 65
+                            "source_line": 86
                           }
                         ],
-                        "source_line": 64
+                        "source_line": 85
                       }
                     ],
                     "else_body": [],
-                    "source_line": 63
+                    "source_line": 84
                   }
                 ],
-                "source_line": 62
+                "source_line": 83
               },
               {
                 "op": "return_stmt",
@@ -1894,10 +3106,10 @@
                     }
                   ]
                 },
-                "source_line": 67
+                "source_line": 88
               }
             ],
-            "source_line": 58
+            "source_line": 79
           },
           {
             "op": "func_def",
@@ -1921,7 +3133,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 70
+                "source_line": 91
               },
               {
                 "op": "var_decl",
@@ -1932,7 +3144,7 @@
                   "value": "",
                   "data_type": "String"
                 },
-                "source_line": 71
+                "source_line": 92
               },
               {
                 "op": "var_decl",
@@ -1943,7 +3155,7 @@
                   "value": 0,
                   "data_type": "Int"
                 },
-                "source_line": 72
+                "source_line": 93
               },
               {
                 "op": "while_loop",
@@ -1975,7 +3187,7 @@
                         "name": "i"
                       }
                     },
-                    "source_line": 74
+                    "source_line": 95
                   },
                   {
                     "op": "if_stmt",
@@ -2020,7 +3232,7 @@
                             }
                           ]
                         },
-                        "source_line": 76
+                        "source_line": 97
                       },
                       {
                         "op": "if_stmt",
@@ -2066,7 +3278,7 @@
                                 "name": "close_idx"
                               }
                             },
-                            "source_line": 78
+                            "source_line": 99
                           },
                           {
                             "op": "assign",
@@ -2101,7 +3313,7 @@
                                 "data_type": "String"
                               }
                             },
-                            "source_line": 79
+                            "source_line": 100
                           },
                           {
                             "op": "assign",
@@ -2119,7 +3331,7 @@
                                 "data_type": "Int"
                               }
                             },
-                            "source_line": 80
+                            "source_line": 101
                           }
                         ],
                         "else_body": [
@@ -2139,7 +3351,7 @@
                                 "data_type": "String"
                               }
                             },
-                            "source_line": 82
+                            "source_line": 103
                           },
                           {
                             "op": "assign",
@@ -2157,10 +3369,10 @@
                                 "data_type": "Int"
                               }
                             },
-                            "source_line": 83
+                            "source_line": 104
                           }
                         ],
-                        "source_line": 77
+                        "source_line": 98
                       }
                     ],
                     "else_body": [
@@ -2198,7 +3410,7 @@
                                 }
                               ]
                             },
-                            "source_line": 85
+                            "source_line": 106
                           },
                           {
                             "op": "if_stmt",
@@ -2243,7 +3455,7 @@
                                     "field_name": "split_pos"
                                   }
                                 },
-                                "source_line": 87
+                                "source_line": 108
                               },
                               {
                                 "op": "var_decl",
@@ -2281,7 +3493,23 @@
                                     "field_name": "end_pos"
                                   }
                                 },
-                                "source_line": 88
+                                "source_line": 109
+                              },
+                              {
+                                "op": "var_decl",
+                                "name": "safe_url",
+                                "var_type": "String",
+                                "value": {
+                                  "expr_type": "call",
+                                  "func_name": "sanitize_link_url",
+                                  "args": [
+                                    {
+                                      "expr_type": "var_ref",
+                                      "name": "link_url"
+                                    }
+                                  ]
+                                },
+                                "source_line": 110
                               },
                               {
                                 "op": "var_decl",
@@ -2297,7 +3525,7 @@
                                     }
                                   ]
                                 },
-                                "source_line": 89
+                                "source_line": 111
                               },
                               {
                                 "op": "assign",
@@ -2329,7 +3557,7 @@
                                         },
                                         "right": {
                                           "expr_type": "var_ref",
-                                          "name": "link_url"
+                                          "name": "safe_url"
                                         }
                                       },
                                       "right": {
@@ -2349,7 +3577,7 @@
                                     "data_type": "String"
                                   }
                                 },
-                                "source_line": 90
+                                "source_line": 112
                               },
                               {
                                 "op": "assign",
@@ -2371,7 +3599,7 @@
                                     "data_type": "Int"
                                   }
                                 },
-                                "source_line": 91
+                                "source_line": 113
                               }
                             ],
                             "else_body": [
@@ -2391,7 +3619,7 @@
                                     "data_type": "String"
                                   }
                                 },
-                                "source_line": 93
+                                "source_line": 115
                               },
                               {
                                 "op": "assign",
@@ -2409,10 +3637,10 @@
                                     "data_type": "Int"
                                   }
                                 },
-                                "source_line": 94
+                                "source_line": 116
                               }
                             ],
-                            "source_line": 86
+                            "source_line": 107
                           }
                         ],
                         "else_body": [
@@ -2504,7 +3732,7 @@
                                     }
                                   ]
                                 },
-                                "source_line": 96
+                                "source_line": 118
                               },
                               {
                                 "op": "if_stmt",
@@ -2550,7 +3778,7 @@
                                         "name": "close_idx"
                                       }
                                     },
-                                    "source_line": 98
+                                    "source_line": 120
                                   },
                                   {
                                     "op": "var_decl",
@@ -2566,7 +3794,7 @@
                                         }
                                       ]
                                     },
-                                    "source_line": 99
+                                    "source_line": 121
                                   },
                                   {
                                     "op": "assign",
@@ -2601,7 +3829,7 @@
                                         "data_type": "String"
                                       }
                                     },
-                                    "source_line": 100
+                                    "source_line": 122
                                   },
                                   {
                                     "op": "assign",
@@ -2619,7 +3847,7 @@
                                         "data_type": "Int"
                                       }
                                     },
-                                    "source_line": 101
+                                    "source_line": 123
                                   }
                                 ],
                                 "else_body": [
@@ -2639,7 +3867,7 @@
                                         "data_type": "String"
                                       }
                                     },
-                                    "source_line": 103
+                                    "source_line": 125
                                   },
                                   {
                                     "op": "assign",
@@ -2657,10 +3885,10 @@
                                         "data_type": "Int"
                                       }
                                     },
-                                    "source_line": 104
+                                    "source_line": 126
                                   }
                                 ],
-                                "source_line": 97
+                                "source_line": 119
                               }
                             ],
                             "else_body": [
@@ -2752,7 +3980,7 @@
                                         }
                                       ]
                                     },
-                                    "source_line": 106
+                                    "source_line": 128
                                   },
                                   {
                                     "op": "if_stmt",
@@ -2798,7 +4026,7 @@
                                             "name": "close_idx"
                                           }
                                         },
-                                        "source_line": 108
+                                        "source_line": 130
                                       },
                                       {
                                         "op": "var_decl",
@@ -2814,7 +4042,7 @@
                                             }
                                           ]
                                         },
-                                        "source_line": 109
+                                        "source_line": 131
                                       },
                                       {
                                         "op": "assign",
@@ -2849,7 +4077,7 @@
                                             "data_type": "String"
                                           }
                                         },
-                                        "source_line": 110
+                                        "source_line": 132
                                       },
                                       {
                                         "op": "assign",
@@ -2867,7 +4095,7 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 111
+                                        "source_line": 133
                                       }
                                     ],
                                     "else_body": [
@@ -2887,7 +4115,7 @@
                                             "data_type": "String"
                                           }
                                         },
-                                        "source_line": 113
+                                        "source_line": 135
                                       },
                                       {
                                         "op": "assign",
@@ -2905,10 +4133,10 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 114
+                                        "source_line": 136
                                       }
                                     ],
-                                    "source_line": 107
+                                    "source_line": 129
                                   }
                                 ],
                                 "else_body": [
@@ -2955,7 +4183,7 @@
                                             }
                                           ]
                                         },
-                                        "source_line": 116
+                                        "source_line": 138
                                       },
                                       {
                                         "op": "if_stmt",
@@ -3001,7 +4229,7 @@
                                                 "name": "close_idx"
                                               }
                                             },
-                                            "source_line": 118
+                                            "source_line": 140
                                           },
                                           {
                                             "op": "var_decl",
@@ -3017,7 +4245,7 @@
                                                 }
                                               ]
                                             },
-                                            "source_line": 119
+                                            "source_line": 141
                                           },
                                           {
                                             "op": "assign",
@@ -3052,7 +4280,7 @@
                                                 "data_type": "String"
                                               }
                                             },
-                                            "source_line": 120
+                                            "source_line": 142
                                           },
                                           {
                                             "op": "assign",
@@ -3070,7 +4298,7 @@
                                                 "data_type": "Int"
                                               }
                                             },
-                                            "source_line": 121
+                                            "source_line": 143
                                           }
                                         ],
                                         "else_body": [
@@ -3090,7 +4318,7 @@
                                                 "data_type": "String"
                                               }
                                             },
-                                            "source_line": 123
+                                            "source_line": 145
                                           },
                                           {
                                             "op": "assign",
@@ -3108,10 +4336,10 @@
                                                 "data_type": "Int"
                                               }
                                             },
-                                            "source_line": 124
+                                            "source_line": 146
                                           }
                                         ],
-                                        "source_line": 117
+                                        "source_line": 139
                                       }
                                     ],
                                     "else_body": [
@@ -3130,7 +4358,7 @@
                                             "name": "ch"
                                           }
                                         },
-                                        "source_line": 126
+                                        "source_line": 148
                                       },
                                       {
                                         "op": "assign",
@@ -3148,25 +4376,25 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 127
+                                        "source_line": 149
                                       }
                                     ],
-                                    "source_line": 115
+                                    "source_line": 137
                                   }
                                 ],
-                                "source_line": 105
+                                "source_line": 127
                               }
                             ],
-                            "source_line": 95
+                            "source_line": 117
                           }
                         ],
-                        "source_line": 84
+                        "source_line": 105
                       }
                     ],
-                    "source_line": 75
+                    "source_line": 96
                   }
                 ],
-                "source_line": 73
+                "source_line": 94
               },
               {
                 "op": "return_stmt",
@@ -3174,10 +4402,10 @@
                   "expr_type": "var_ref",
                   "name": "out"
                 },
-                "source_line": 128
+                "source_line": 150
               }
             ],
-            "source_line": 69
+            "source_line": 90
           },
           {
             "op": "func_def",
@@ -3204,7 +4432,7 @@
                     }
                   ]
                 },
-                "source_line": 131
+                "source_line": 153
               },
               {
                 "op": "return_stmt",
@@ -3218,18 +4446,18 @@
                     }
                   ]
                 },
-                "source_line": 132
+                "source_line": 154
               }
             ],
-            "source_line": 130
+            "source_line": 152
           }
         ],
         "module_files": {
-          "md_inline.meme": "bfe44a029e1ae31822ee135a121ab660360fd29944297abba75039b3da4aee66"
+          "md_inline.meme": "efc8835ac01a87845079a7340e2fdeb386ad41833bfb2d9e12d922680b580cd7"
         }
       },
       "module_files": {
-        "md_inline.meme": "bfe44a029e1ae31822ee135a121ab660360fd29944297abba75039b3da4aee66"
+        "md_inline.meme": "efc8835ac01a87845079a7340e2fdeb386ad41833bfb2d9e12d922680b580cd7"
       }
     }
   }

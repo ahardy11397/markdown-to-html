@@ -1,6 +1,6 @@
-use md_inline
-use md_block
-use md_render
+use ../../md_inline
+use ../../md_block
+use ../../md_render
 
 test missing_file_clean_error_test:
     define path as "definitely_nonexistent_file_98765.md"

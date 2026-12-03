@@ -1,6 +1,6 @@
-use md_inline
-use md_block
-use md_render
+use ../../md_inline
+use ../../md_block
+use ../../md_render
 
 test headings_levels_1_to_6_test:
     define input as "# H1\n## H2\n### H3\n#### H4\n##### H5\n###### H6"
@@ -44,7 +44,7 @@ test inline_combos_inside_list_item_test:
 
 test escaping_and_script_injection_inert_test:
     define input as "<script>alert('pwned')</script>\n\nAT&T <telecom> & Co >"
-    define expected as "<p>&lt;script&gt;alert('pwned')&lt;/script&gt;</p>\n<p>AT&amp;T &lt;telecom&gt; &amp; Co &gt;</p>"
+    define expected as "<p>&lt;script&gt;alert(&#39;pwned&#39;)&lt;/script&gt;</p>\n<p>AT&amp;T &lt;telecom&gt; &amp; Co &gt;</p>"
     assert render_markdown(input) == expected
 
 test empty_file_empty_output_test:

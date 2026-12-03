@@ -2,24 +2,24 @@
   "lockfile_version": 1,
   "entries": {
     "tests/meme/04_io_test.meme": {
-      "source_sha256": "bc27e8261e90310404d2c589fa1ac4be3f07994af06cbff9dd98a6e5ba244e43",
+      "source_sha256": "92890e5063359bacb1c111127980222a32cbbabdf71d9ce084a02955f85d187b",
       "provider": "heuristic",
       "resolutions": {},
       "pending_ambiguities": [],
       "draft_items": [
         {
           "op": "import_stmt",
-          "module": "md_inline",
+          "module": "../../md_inline",
           "source_line": 1
         },
         {
           "op": "import_stmt",
-          "module": "md_block",
+          "module": "../../md_block",
           "source_line": 2
         },
         {
           "op": "import_stmt",
-          "module": "md_render",
+          "module": "../../md_render",
           "source_line": 3
         },
         {
@@ -310,22 +310,22 @@
           "source_line": 10
         }
       ],
-      "canonical_meme": "use md_inline\nuse md_block\nuse md_render\ntest missing_file_clean_error_test:\n    define path: String as \"definitely_nonexistent_file_98765.md\"\n    define content_opt: Optional<String> as read string from file path or else nothing\n    assert content_opt is nothing\ntest file_render_and_cleanup_test:\n    define in_path: String as \"scratch_test_input.md\"\n    define out_path: String as \"scratch_test_output.html\"\n    define md_text: String as \"# Document Title\\n\\n- Item with **bold**\\n- Item with `code`\\n\\nParagraph text.\"\n    write file in_path with md_text\n    define loaded_opt: Optional<String> as read string from file in_path or else nothing\n    assert loaded_opt is not nothing\n    define loaded: String as value of loaded_opt\n    define html: String as render_markdown(loaded)\n    write file out_path with html\n    define saved_opt: Optional<String> as read string from file out_path or else nothing\n    assert saved_opt is not nothing\n    define saved: String as value of saved_opt\n    define expected: String as \"<h1>Document Title</h1>\\n<ul><li>Item with <strong>bold</strong></li><li>Item with <code>code</code></li></ul>\\n<p>Paragraph text.</p>\"\n    assert saved == expected\n    delete file in_path\n    delete file out_path\n    assert not file exists in_path\n    assert not file exists out_path",
+      "canonical_meme": "use ../../md_inline\nuse ../../md_block\nuse ../../md_render\ntest missing_file_clean_error_test:\n    define path: String as \"definitely_nonexistent_file_98765.md\"\n    define content_opt: Optional<String> as read string from file path or else nothing\n    assert content_opt is nothing\ntest file_render_and_cleanup_test:\n    define in_path: String as \"scratch_test_input.md\"\n    define out_path: String as \"scratch_test_output.html\"\n    define md_text: String as \"# Document Title\\n\\n- Item with **bold**\\n- Item with `code`\\n\\nParagraph text.\"\n    write file in_path with md_text\n    define loaded_opt: Optional<String> as read string from file in_path or else nothing\n    assert loaded_opt is not nothing\n    define loaded: String as value of loaded_opt\n    define html: String as render_markdown(loaded)\n    write file out_path with html\n    define saved_opt: Optional<String> as read string from file out_path or else nothing\n    assert saved_opt is not nothing\n    define saved: String as value of saved_opt\n    define expected: String as \"<h1>Document Title</h1>\\n<ul><li>Item with <strong>bold</strong></li><li>Item with <code>code</code></li></ul>\\n<p>Paragraph text.</p>\"\n    assert saved == expected\n    delete file in_path\n    delete file out_path\n    assert not file exists in_path\n    assert not file exists out_path",
       "ir": {
         "statements": [
           {
             "op": "import_stmt",
-            "module": "md_inline",
+            "module": "../../md_inline",
             "source_line": 1
           },
           {
             "op": "import_stmt",
-            "module": "md_block",
+            "module": "../../md_block",
             "source_line": 2
           },
           {
             "op": "import_stmt",
-            "module": "md_render",
+            "module": "../../md_render",
             "source_line": 3
           },
           {
@@ -717,15 +717,405 @@
                 "source_line": 11
               },
               {
+                "op": "var_decl",
+                "name": "s4",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_replace",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s3"
+                  },
+                  "old": {
+                    "expr_type": "literal",
+                    "value": "\"",
+                    "data_type": "String"
+                  },
+                  "new": {
+                    "expr_type": "literal",
+                    "value": "&quot;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 12
+              },
+              {
+                "op": "var_decl",
+                "name": "s5",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_replace",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s4"
+                  },
+                  "old": {
+                    "expr_type": "literal",
+                    "value": "'",
+                    "data_type": "String"
+                  },
+                  "new": {
+                    "expr_type": "literal",
+                    "value": "&#39;",
+                    "data_type": "String"
+                  }
+                },
+                "source_line": 13
+              },
+              {
                 "op": "return_stmt",
                 "value": {
                   "expr_type": "var_ref",
-                  "name": "s3"
+                  "name": "s5"
                 },
-                "source_line": 12
+                "source_line": 14
               }
             ],
             "source_line": 8
+          },
+          {
+            "op": "func_def",
+            "name": "has_control_char",
+            "params": [
+              {
+                "name": "s",
+                "param_type": "String"
+              }
+            ],
+            "return_type": "Bool",
+            "body": [
+              {
+                "op": "var_decl",
+                "name": "n",
+                "var_type": "Int",
+                "value": {
+                  "expr_type": "string_length",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "s"
+                  }
+                },
+                "source_line": 17
+              },
+              {
+                "op": "for_range",
+                "loop_var": "i",
+                "start": {
+                  "expr_type": "literal",
+                  "value": 0,
+                  "data_type": "Int"
+                },
+                "end": {
+                  "expr_type": "binary_op",
+                  "op": "-",
+                  "left": {
+                    "expr_type": "var_ref",
+                    "name": "n"
+                  },
+                  "right": {
+                    "expr_type": "literal",
+                    "value": 1,
+                    "data_type": "Int"
+                  }
+                },
+                "body": [
+                  {
+                    "op": "var_decl",
+                    "name": "code",
+                    "var_type": "Int",
+                    "value": {
+                      "expr_type": "number_of",
+                      "target": {
+                        "expr_type": "string_char_at",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "s"
+                        },
+                        "index": {
+                          "expr_type": "var_ref",
+                          "name": "i"
+                        }
+                      }
+                    },
+                    "source_line": 19
+                  },
+                  {
+                    "op": "if_stmt",
+                    "condition": {
+                      "expr_type": "binary_op",
+                      "op": "or",
+                      "left": {
+                        "expr_type": "binary_op",
+                        "op": "<",
+                        "left": {
+                          "expr_type": "var_ref",
+                          "name": "code"
+                        },
+                        "right": {
+                          "expr_type": "literal",
+                          "value": 32,
+                          "data_type": "Int"
+                        }
+                      },
+                      "right": {
+                        "expr_type": "binary_op",
+                        "op": "==",
+                        "left": {
+                          "expr_type": "var_ref",
+                          "name": "code"
+                        },
+                        "right": {
+                          "expr_type": "literal",
+                          "value": 127,
+                          "data_type": "Int"
+                        }
+                      }
+                    },
+                    "then_body": [
+                      {
+                        "op": "return_stmt",
+                        "value": {
+                          "expr_type": "literal",
+                          "value": true,
+                          "data_type": "Bool"
+                        },
+                        "source_line": 21
+                      }
+                    ],
+                    "else_body": [],
+                    "source_line": 20
+                  }
+                ],
+                "source_line": 18
+              },
+              {
+                "op": "return_stmt",
+                "value": {
+                  "expr_type": "literal",
+                  "value": false,
+                  "data_type": "Bool"
+                },
+                "source_line": 22
+              }
+            ],
+            "source_line": 16
+          },
+          {
+            "op": "func_def",
+            "name": "sanitize_link_url",
+            "params": [
+              {
+                "name": "escaped_url",
+                "param_type": "String"
+              }
+            ],
+            "return_type": "String",
+            "body": [
+              {
+                "op": "var_decl",
+                "name": "trimmed",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_trim",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "escaped_url"
+                  }
+                },
+                "source_line": 25
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "call",
+                  "func_name": "has_control_char",
+                  "args": [
+                    {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    }
+                  ]
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "literal",
+                      "value": "#",
+                      "data_type": "String"
+                    },
+                    "source_line": 27
+                  }
+                ],
+                "else_body": [],
+                "source_line": 26
+              },
+              {
+                "op": "var_decl",
+                "name": "clean",
+                "var_type": "String",
+                "value": {
+                  "expr_type": "string_lower",
+                  "target": {
+                    "expr_type": "var_ref",
+                    "name": "trimmed"
+                  }
+                },
+                "source_line": 28
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "or",
+                  "left": {
+                    "expr_type": "binary_op",
+                    "op": "or",
+                    "left": {
+                      "expr_type": "binary_op",
+                      "op": "or",
+                      "left": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "http://",
+                          "data_type": "String"
+                        }
+                      },
+                      "right": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "https://",
+                          "data_type": "String"
+                        }
+                      }
+                    },
+                    "right": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "mailto:",
+                        "data_type": "String"
+                      }
+                    }
+                  },
+                  "right": {
+                    "expr_type": "str_starts_with",
+                    "target": {
+                      "expr_type": "var_ref",
+                      "name": "clean"
+                    },
+                    "prefix": {
+                      "expr_type": "literal",
+                      "value": "#",
+                      "data_type": "String"
+                    }
+                  }
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    },
+                    "source_line": 30
+                  }
+                ],
+                "else_body": [],
+                "source_line": 29
+              },
+              {
+                "op": "if_stmt",
+                "condition": {
+                  "expr_type": "binary_op",
+                  "op": "and",
+                  "left": {
+                    "expr_type": "binary_op",
+                    "op": "and",
+                    "left": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "/",
+                        "data_type": "String"
+                      }
+                    },
+                    "right": {
+                      "expr_type": "unary_op",
+                      "op": "not",
+                      "operand": {
+                        "expr_type": "str_starts_with",
+                        "target": {
+                          "expr_type": "var_ref",
+                          "name": "clean"
+                        },
+                        "prefix": {
+                          "expr_type": "literal",
+                          "value": "//",
+                          "data_type": "String"
+                        }
+                      }
+                    }
+                  },
+                  "right": {
+                    "expr_type": "unary_op",
+                    "op": "not",
+                    "operand": {
+                      "expr_type": "str_starts_with",
+                      "target": {
+                        "expr_type": "var_ref",
+                        "name": "clean"
+                      },
+                      "prefix": {
+                        "expr_type": "literal",
+                        "value": "/\\",
+                        "data_type": "String"
+                      }
+                    }
+                  }
+                },
+                "then_body": [
+                  {
+                    "op": "return_stmt",
+                    "value": {
+                      "expr_type": "var_ref",
+                      "name": "trimmed"
+                    },
+                    "source_line": 32
+                  }
+                ],
+                "else_body": [],
+                "source_line": 31
+              },
+              {
+                "op": "return_stmt",
+                "value": {
+                  "expr_type": "literal",
+                  "value": "#",
+                  "data_type": "String"
+                },
+                "source_line": 33
+              }
+            ],
+            "source_line": 24
           },
           {
             "op": "func_def",
@@ -753,7 +1143,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 15
+                "source_line": 36
               },
               {
                 "op": "if_stmt",
@@ -777,11 +1167,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 17
+                    "source_line": 38
                   }
                 ],
                 "else_body": [],
-                "source_line": 16
+                "source_line": 37
               },
               {
                 "op": "for_range",
@@ -833,14 +1223,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 20
+                        "source_line": 41
                       }
                     ],
                     "else_body": [],
-                    "source_line": 19
+                    "source_line": 40
                   }
                 ],
-                "source_line": 18
+                "source_line": 39
               },
               {
                 "op": "return_stmt",
@@ -849,10 +1239,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 21
+                "source_line": 42
               }
             ],
-            "source_line": 14
+            "source_line": 35
           },
           {
             "op": "func_def",
@@ -880,7 +1270,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 24
+                "source_line": 45
               },
               {
                 "op": "if_stmt",
@@ -913,11 +1303,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 26
+                    "source_line": 47
                   }
                 ],
                 "else_body": [],
-                "source_line": 25
+                "source_line": 46
               },
               {
                 "op": "for_range",
@@ -982,14 +1372,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 29
+                        "source_line": 50
                       }
                     ],
                     "else_body": [],
-                    "source_line": 28
+                    "source_line": 49
                   }
                 ],
-                "source_line": 27
+                "source_line": 48
               },
               {
                 "op": "return_stmt",
@@ -998,10 +1388,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 30
+                "source_line": 51
               }
             ],
-            "source_line": 23
+            "source_line": 44
           },
           {
             "op": "func_def",
@@ -1029,7 +1419,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 33
+                "source_line": 54
               },
               {
                 "op": "if_stmt",
@@ -1062,11 +1452,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 35
+                    "source_line": 56
                   }
                 ],
                 "else_body": [],
-                "source_line": 34
+                "source_line": 55
               },
               {
                 "op": "for_range",
@@ -1131,14 +1521,14 @@
                           "expr_type": "var_ref",
                           "name": "k"
                         },
-                        "source_line": 38
+                        "source_line": 59
                       }
                     ],
                     "else_body": [],
-                    "source_line": 37
+                    "source_line": 58
                   }
                 ],
-                "source_line": 36
+                "source_line": 57
               },
               {
                 "op": "return_stmt",
@@ -1147,10 +1537,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 39
+                "source_line": 60
               }
             ],
-            "source_line": 32
+            "source_line": 53
           },
           {
             "op": "func_def",
@@ -1178,7 +1568,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 42
+                "source_line": 63
               },
               {
                 "op": "if_stmt",
@@ -1202,11 +1592,11 @@
                       "value": -1,
                       "data_type": "Int"
                     },
-                    "source_line": 44
+                    "source_line": 65
                   }
                 ],
                 "else_body": [],
-                "source_line": 43
+                "source_line": 64
               },
               {
                 "op": "for_range",
@@ -1261,7 +1651,7 @@
                           "value": false,
                           "data_type": "Bool"
                         },
-                        "source_line": 47
+                        "source_line": 68
                       },
                       {
                         "op": "if_stmt",
@@ -1319,15 +1709,15 @@
                                   "value": true,
                                   "data_type": "Bool"
                                 },
-                                "source_line": 50
+                                "source_line": 71
                               }
                             ],
                             "else_body": [],
-                            "source_line": 49
+                            "source_line": 70
                           }
                         ],
                         "else_body": [],
-                        "source_line": 48
+                        "source_line": 69
                       },
                       {
                         "op": "if_stmt",
@@ -1393,15 +1783,15 @@
                                   "value": true,
                                   "data_type": "Bool"
                                 },
-                                "source_line": 53
+                                "source_line": 74
                               }
                             ],
                             "else_body": [],
-                            "source_line": 52
+                            "source_line": 73
                           }
                         ],
                         "else_body": [],
-                        "source_line": 51
+                        "source_line": 72
                       },
                       {
                         "op": "if_stmt",
@@ -1420,18 +1810,18 @@
                               "expr_type": "var_ref",
                               "name": "k"
                             },
-                            "source_line": 55
+                            "source_line": 76
                           }
                         ],
                         "else_body": [],
-                        "source_line": 54
+                        "source_line": 75
                       }
                     ],
                     "else_body": [],
-                    "source_line": 46
+                    "source_line": 67
                   }
                 ],
-                "source_line": 45
+                "source_line": 66
               },
               {
                 "op": "return_stmt",
@@ -1440,10 +1830,10 @@
                   "value": -1,
                   "data_type": "Int"
                 },
-                "source_line": 56
+                "source_line": 77
               }
             ],
-            "source_line": 41
+            "source_line": 62
           },
           {
             "op": "func_def",
@@ -1471,7 +1861,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 59
+                "source_line": 80
               },
               {
                 "op": "if_stmt",
@@ -1529,11 +1919,11 @@
                         }
                       ]
                     },
-                    "source_line": 61
+                    "source_line": 82
                   }
                 ],
                 "else_body": [],
-                "source_line": 60
+                "source_line": 81
               },
               {
                 "op": "for_range",
@@ -1684,21 +2074,21 @@
                                     }
                                   ]
                                 },
-                                "source_line": 66
+                                "source_line": 87
                               }
                             ],
                             "else_body": [],
-                            "source_line": 65
+                            "source_line": 86
                           }
                         ],
-                        "source_line": 64
+                        "source_line": 85
                       }
                     ],
                     "else_body": [],
-                    "source_line": 63
+                    "source_line": 84
                   }
                 ],
-                "source_line": 62
+                "source_line": 83
               },
               {
                 "op": "return_stmt",
@@ -1732,10 +2122,10 @@
                     }
                   ]
                 },
-                "source_line": 67
+                "source_line": 88
               }
             ],
-            "source_line": 58
+            "source_line": 79
           },
           {
             "op": "func_def",
@@ -1759,7 +2149,7 @@
                     "name": "s"
                   }
                 },
-                "source_line": 70
+                "source_line": 91
               },
               {
                 "op": "var_decl",
@@ -1770,7 +2160,7 @@
                   "value": "",
                   "data_type": "String"
                 },
-                "source_line": 71
+                "source_line": 92
               },
               {
                 "op": "var_decl",
@@ -1781,7 +2171,7 @@
                   "value": 0,
                   "data_type": "Int"
                 },
-                "source_line": 72
+                "source_line": 93
               },
               {
                 "op": "while_loop",
@@ -1813,7 +2203,7 @@
                         "name": "i"
                       }
                     },
-                    "source_line": 74
+                    "source_line": 95
                   },
                   {
                     "op": "if_stmt",
@@ -1858,7 +2248,7 @@
                             }
                           ]
                         },
-                        "source_line": 76
+                        "source_line": 97
                       },
                       {
                         "op": "if_stmt",
@@ -1904,7 +2294,7 @@
                                 "name": "close_idx"
                               }
                             },
-                            "source_line": 78
+                            "source_line": 99
                           },
                           {
                             "op": "assign",
@@ -1939,7 +2329,7 @@
                                 "data_type": "String"
                               }
                             },
-                            "source_line": 79
+                            "source_line": 100
                           },
                           {
                             "op": "assign",
@@ -1957,7 +2347,7 @@
                                 "data_type": "Int"
                               }
                             },
-                            "source_line": 80
+                            "source_line": 101
                           }
                         ],
                         "else_body": [
@@ -1977,7 +2367,7 @@
                                 "data_type": "String"
                               }
                             },
-                            "source_line": 82
+                            "source_line": 103
                           },
                           {
                             "op": "assign",
@@ -1995,10 +2385,10 @@
                                 "data_type": "Int"
                               }
                             },
-                            "source_line": 83
+                            "source_line": 104
                           }
                         ],
-                        "source_line": 77
+                        "source_line": 98
                       }
                     ],
                     "else_body": [
@@ -2036,7 +2426,7 @@
                                 }
                               ]
                             },
-                            "source_line": 85
+                            "source_line": 106
                           },
                           {
                             "op": "if_stmt",
@@ -2081,7 +2471,7 @@
                                     "field_name": "split_pos"
                                   }
                                 },
-                                "source_line": 87
+                                "source_line": 108
                               },
                               {
                                 "op": "var_decl",
@@ -2119,7 +2509,23 @@
                                     "field_name": "end_pos"
                                   }
                                 },
-                                "source_line": 88
+                                "source_line": 109
+                              },
+                              {
+                                "op": "var_decl",
+                                "name": "safe_url",
+                                "var_type": "String",
+                                "value": {
+                                  "expr_type": "call",
+                                  "func_name": "sanitize_link_url",
+                                  "args": [
+                                    {
+                                      "expr_type": "var_ref",
+                                      "name": "link_url"
+                                    }
+                                  ]
+                                },
+                                "source_line": 110
                               },
                               {
                                 "op": "var_decl",
@@ -2135,7 +2541,7 @@
                                     }
                                   ]
                                 },
-                                "source_line": 89
+                                "source_line": 111
                               },
                               {
                                 "op": "assign",
@@ -2167,7 +2573,7 @@
                                         },
                                         "right": {
                                           "expr_type": "var_ref",
-                                          "name": "link_url"
+                                          "name": "safe_url"
                                         }
                                       },
                                       "right": {
@@ -2187,7 +2593,7 @@
                                     "data_type": "String"
                                   }
                                 },
-                                "source_line": 90
+                                "source_line": 112
                               },
                               {
                                 "op": "assign",
@@ -2209,7 +2615,7 @@
                                     "data_type": "Int"
                                   }
                                 },
-                                "source_line": 91
+                                "source_line": 113
                               }
                             ],
                             "else_body": [
@@ -2229,7 +2635,7 @@
                                     "data_type": "String"
                                   }
                                 },
-                                "source_line": 93
+                                "source_line": 115
                               },
                               {
                                 "op": "assign",
@@ -2247,10 +2653,10 @@
                                     "data_type": "Int"
                                   }
                                 },
-                                "source_line": 94
+                                "source_line": 116
                               }
                             ],
-                            "source_line": 86
+                            "source_line": 107
                           }
                         ],
                         "else_body": [
@@ -2342,7 +2748,7 @@
                                     }
                                   ]
                                 },
-                                "source_line": 96
+                                "source_line": 118
                               },
                               {
                                 "op": "if_stmt",
@@ -2388,7 +2794,7 @@
                                         "name": "close_idx"
                                       }
                                     },
-                                    "source_line": 98
+                                    "source_line": 120
                                   },
                                   {
                                     "op": "var_decl",
@@ -2404,7 +2810,7 @@
                                         }
                                       ]
                                     },
-                                    "source_line": 99
+                                    "source_line": 121
                                   },
                                   {
                                     "op": "assign",
@@ -2439,7 +2845,7 @@
                                         "data_type": "String"
                                       }
                                     },
-                                    "source_line": 100
+                                    "source_line": 122
                                   },
                                   {
                                     "op": "assign",
@@ -2457,7 +2863,7 @@
                                         "data_type": "Int"
                                       }
                                     },
-                                    "source_line": 101
+                                    "source_line": 123
                                   }
                                 ],
                                 "else_body": [
@@ -2477,7 +2883,7 @@
                                         "data_type": "String"
                                       }
                                     },
-                                    "source_line": 103
+                                    "source_line": 125
                                   },
                                   {
                                     "op": "assign",
@@ -2495,10 +2901,10 @@
                                         "data_type": "Int"
                                       }
                                     },
-                                    "source_line": 104
+                                    "source_line": 126
                                   }
                                 ],
-                                "source_line": 97
+                                "source_line": 119
                               }
                             ],
                             "else_body": [
@@ -2590,7 +2996,7 @@
                                         }
                                       ]
                                     },
-                                    "source_line": 106
+                                    "source_line": 128
                                   },
                                   {
                                     "op": "if_stmt",
@@ -2636,7 +3042,7 @@
                                             "name": "close_idx"
                                           }
                                         },
-                                        "source_line": 108
+                                        "source_line": 130
                                       },
                                       {
                                         "op": "var_decl",
@@ -2652,7 +3058,7 @@
                                             }
                                           ]
                                         },
-                                        "source_line": 109
+                                        "source_line": 131
                                       },
                                       {
                                         "op": "assign",
@@ -2687,7 +3093,7 @@
                                             "data_type": "String"
                                           }
                                         },
-                                        "source_line": 110
+                                        "source_line": 132
                                       },
                                       {
                                         "op": "assign",
@@ -2705,7 +3111,7 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 111
+                                        "source_line": 133
                                       }
                                     ],
                                     "else_body": [
@@ -2725,7 +3131,7 @@
                                             "data_type": "String"
                                           }
                                         },
-                                        "source_line": 113
+                                        "source_line": 135
                                       },
                                       {
                                         "op": "assign",
@@ -2743,10 +3149,10 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 114
+                                        "source_line": 136
                                       }
                                     ],
-                                    "source_line": 107
+                                    "source_line": 129
                                   }
                                 ],
                                 "else_body": [
@@ -2793,7 +3199,7 @@
                                             }
                                           ]
                                         },
-                                        "source_line": 116
+                                        "source_line": 138
                                       },
                                       {
                                         "op": "if_stmt",
@@ -2839,7 +3245,7 @@
                                                 "name": "close_idx"
                                               }
                                             },
-                                            "source_line": 118
+                                            "source_line": 140
                                           },
                                           {
                                             "op": "var_decl",
@@ -2855,7 +3261,7 @@
                                                 }
                                               ]
                                             },
-                                            "source_line": 119
+                                            "source_line": 141
                                           },
                                           {
                                             "op": "assign",
@@ -2890,7 +3296,7 @@
                                                 "data_type": "String"
                                               }
                                             },
-                                            "source_line": 120
+                                            "source_line": 142
                                           },
                                           {
                                             "op": "assign",
@@ -2908,7 +3314,7 @@
                                                 "data_type": "Int"
                                               }
                                             },
-                                            "source_line": 121
+                                            "source_line": 143
                                           }
                                         ],
                                         "else_body": [
@@ -2928,7 +3334,7 @@
                                                 "data_type": "String"
                                               }
                                             },
-                                            "source_line": 123
+                                            "source_line": 145
                                           },
                                           {
                                             "op": "assign",
@@ -2946,10 +3352,10 @@
                                                 "data_type": "Int"
                                               }
                                             },
-                                            "source_line": 124
+                                            "source_line": 146
                                           }
                                         ],
-                                        "source_line": 117
+                                        "source_line": 139
                                       }
                                     ],
                                     "else_body": [
@@ -2968,7 +3374,7 @@
                                             "name": "ch"
                                           }
                                         },
-                                        "source_line": 126
+                                        "source_line": 148
                                       },
                                       {
                                         "op": "assign",
@@ -2986,25 +3392,25 @@
                                             "data_type": "Int"
                                           }
                                         },
-                                        "source_line": 127
+                                        "source_line": 149
                                       }
                                     ],
-                                    "source_line": 115
+                                    "source_line": 137
                                   }
                                 ],
-                                "source_line": 105
+                                "source_line": 127
                               }
                             ],
-                            "source_line": 95
+                            "source_line": 117
                           }
                         ],
-                        "source_line": 84
+                        "source_line": 105
                       }
                     ],
-                    "source_line": 75
+                    "source_line": 96
                   }
                 ],
-                "source_line": 73
+                "source_line": 94
               },
               {
                 "op": "return_stmt",
@@ -3012,10 +3418,10 @@
                   "expr_type": "var_ref",
                   "name": "out"
                 },
-                "source_line": 128
+                "source_line": 150
               }
             ],
-            "source_line": 69
+            "source_line": 90
           },
           {
             "op": "func_def",
@@ -3042,7 +3448,7 @@
                     }
                   ]
                 },
-                "source_line": 131
+                "source_line": 153
               },
               {
                 "op": "return_stmt",
@@ -3056,10 +3462,10 @@
                     }
                   ]
                 },
-                "source_line": 132
+                "source_line": 154
               }
             ],
-            "source_line": 130
+            "source_line": 152
           },
           {
             "op": "record_def",
@@ -4245,6 +4651,10 @@
                 "item_var": "line",
                 "index_var": null,
                 "collection": "raw_lines",
+                "collection_expr": {
+                  "expr_type": "var_ref",
+                  "name": "raw_lines"
+                },
                 "body": [
                   {
                     "op": "if_stmt",
@@ -5877,6 +6287,10 @@
                     "item_var": "line",
                     "index_var": null,
                     "collection": "quote_lines",
+                    "collection_expr": {
+                      "expr_type": "var_ref",
+                      "name": "quote_lines"
+                    },
                     "body": [
                       {
                         "op": "if_stmt",
@@ -6027,6 +6441,10 @@
                     "item_var": "item",
                     "index_var": null,
                     "collection": "ul_items",
+                    "collection_expr": {
+                      "expr_type": "var_ref",
+                      "name": "ul_items"
+                    },
                     "body": [
                       {
                         "op": "assign",
@@ -6152,6 +6570,10 @@
                     "item_var": "item",
                     "index_var": null,
                     "collection": "ol_items",
+                    "collection_expr": {
+                      "expr_type": "var_ref",
+                      "name": "ol_items"
+                    },
                     "body": [
                       {
                         "op": "assign",
@@ -6412,6 +6834,10 @@
                 "item_var": "b",
                 "index_var": null,
                 "collection": "blocks",
+                "collection_expr": {
+                  "expr_type": "var_ref",
+                  "name": "blocks"
+                },
                 "body": [
                   {
                     "op": "list_append",
@@ -6493,6 +6919,10 @@
                 "item_var": "b",
                 "index_var": null,
                 "collection": "blocks",
+                "collection_expr": {
+                  "expr_type": "var_ref",
+                  "name": "blocks"
+                },
                 "body": [
                   {
                     "op": "if_stmt",
@@ -6697,6 +7127,10 @@
                                         "item_var": "item",
                                         "index_var": null,
                                         "collection": "list_items",
+                                        "collection_expr": {
+                                          "expr_type": "var_ref",
+                                          "name": "list_items"
+                                        },
                                         "body": [
                                           {
                                             "op": "list_append",
@@ -6778,13 +7212,13 @@
           }
         ],
         "module_files": {
-          "md_inline.meme": "bfe44a029e1ae31822ee135a121ab660360fd29944297abba75039b3da4aee66",
+          "md_inline.meme": "efc8835ac01a87845079a7340e2fdeb386ad41833bfb2d9e12d922680b580cd7",
           "md_block.meme": "2d73a8cb054fc61694889f832189d4b3199fd1033cdaac5d856e6ec5d03dc9ab",
           "md_render.meme": "a802c45dfa69945a4d966a3f416ee9981a86bb25481e9977b10aa435ac33f70f"
         }
       },
       "module_files": {
-        "md_inline.meme": "bfe44a029e1ae31822ee135a121ab660360fd29944297abba75039b3da4aee66",
+        "md_inline.meme": "efc8835ac01a87845079a7340e2fdeb386ad41833bfb2d9e12d922680b580cd7",
         "md_block.meme": "2d73a8cb054fc61694889f832189d4b3199fd1033cdaac5d856e6ec5d03dc9ab",
         "md_render.meme": "a802c45dfa69945a4d966a3f416ee9981a86bb25481e9977b10aa435ac33f70f"
       }

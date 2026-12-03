@@ -9,7 +9,28 @@ function escape_html(s: String) -> String:
     define s1 as replace "&" with "&amp;" in s
     define s2 as replace "<" with "&lt;" in s1
     define s3 as replace ">" with "&gt;" in s2
-    return s3
+    define s4 as replace "\"" with "&quot;" in s3
+    define s5 as replace "'" with "&#39;" in s4
+    return s5
+
+function has_control_char(s: String) -> Bool:
+    define n as length of string s
+    for i from 0 to n - 1:
+        define code as number of (char at i of s)
+        if code < 32 or code == 127:
+            return true
+    return false
+
+function sanitize_link_url(escaped_url: String) -> String:
+    define trimmed as trim escaped_url
+    if has_control_char(trimmed):
+        return "#"
+    define clean as lower trimmed
+    if clean starts with "http://" or clean starts with "https://" or clean starts with "mailto:" or clean starts with "#":
+        return trimmed
+    if clean starts with "/" and not (clean starts with "//") and not (clean starts with "/\\"):
+        return trimmed
+    return "#"
 
 function find_closing_backtick(s: String, start_pos: Int) -> Int:
     define len as length of string s
@@ -86,8 +107,9 @@ function render_inline_escaped(s: String) -> String:
             if lm.found:
                 define link_text as slice s from i + 1 to lm.split_pos
                 define link_url as slice s from lm.split_pos + 2 to lm.end_pos
+                define safe_url as sanitize_link_url(link_url)
                 define rendered_text as render_inline_escaped(link_text)
-                set out to out + "<a href=\"" + link_url + "\">" + rendered_text + "</a>"
+                set out to out + "<a href=\"" + safe_url + "\">" + rendered_text + "</a>"
                 set i to lm.end_pos + 1
             else:
                 set out to out + "["

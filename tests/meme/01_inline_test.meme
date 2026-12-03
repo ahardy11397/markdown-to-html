@@ -1,8 +1,9 @@
-use md_inline
+use ../../md_inline
 
 test escape_html_test:
     define res as escape_html("Tom & Jerry <friends> > enemies")
     assert res == "Tom &amp; Jerry &lt;friends&gt; &gt; enemies"
+    assert escape_html("\"quoted\" and 'single'") == "&quot;quoted&quot; and &#39;single&#39;"
 
 test code_span_test:
     define res as render_inline("`code < > &`")
@@ -26,7 +27,25 @@ test combos_test:
 
 test html_injection_test:
     define res as render_inline("<script>alert('xss')</script>")
-    assert res == "&lt;script&gt;alert('xss')&lt;/script&gt;"
+    assert res == "&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;"
+
+test security_link_attr_breakout_and_scheme_xss_test:
+    define r_quote as render_inline("[x](http://example.com\" onclick=\"alert(1))")
+    assert not (r_quote contains "\" onclick=\"")
+    assert r_quote contains "&quot;"
+
+    assert render_inline("[x](javascript:alert)") == "<a href=\"#\">x</a>"
+    assert render_inline("[x](JaVaScRiPt:alert)") == "<a href=\"#\">x</a>"
+    assert render_inline("[x](\t javascript:alert)") == "<a href=\"#\">x</a>"
+    assert not (render_inline("[x](javascript:alert(1))") contains "javascript:")
+    assert render_inline("[x](data:text/html,<script>alert</script>)") == "<a href=\"#\">x</a>"
+    assert render_inline("[x](//evil.example/x)") == "<a href=\"#\">x</a>"
+    assert render_inline("[x](/\\evil.example/x)") == "<a href=\"#\">x</a>"
+    assert render_inline("[x](h t t p://evil.example/x)") == "<a href=\"#\">x</a>"
+    assert render_inline(("[x](" + (character of 1) + "http://example.com)")) == "<a href=\"#\">x</a>"
+    assert render_inline("[x](/docs/guide)") == "<a href=\"/docs/guide\">x</a>"
+    assert render_inline("[x](#section)") == "<a href=\"#section\">x</a>"
+    assert render_inline("[x](mailto:a@b.com)") == "<a href=\"mailto:a@b.com\">x</a>"
 
 test unclosed_markup_test:
     define res as render_inline("Just * one star and ** two stars and ` one backtick and [one bracket")

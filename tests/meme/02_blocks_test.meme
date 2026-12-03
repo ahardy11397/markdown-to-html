@@ -1,4 +1,4 @@
-use md_block
+use ../../md_block
 
 test heading_level_test:
     assert get_heading_level("# Heading 1") == 1
